@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Bar widget for the Motion Wallpaper service. A single film glyph whose color
@@ -36,9 +37,9 @@ BarWidget {
   readonly property bool hasVideo: !!service && service.enabled && service.rendering === true
   readonly property bool isPaused: hasVideo && service.manualPaused === true
   readonly property color warningColor: "#e5c07b"
-  readonly property color iconColor: !service ? Color.muted
-                                   : hasVideo ? (isPaused ? warningColor : Color.accent)
-                                   : Color.muted
+  readonly property color iconColor: !service ? Commons.Color.muted
+                                   : hasVideo ? (isPaused ? warningColor : Commons.Color.accent)
+                                   : Commons.Color.muted
 
   readonly property string glyph: "󰕧"  // nf-md-video
 
@@ -156,8 +157,10 @@ BarWidget {
     Quickshell.execDetached(cmd)
   }
 
-  implicitWidth: button.implicitWidth
-  implicitHeight: button.implicitHeight
+  // The bar's thickness on the cross axis, one icon slot along it: on a left
+  // or right bar the slot stacks downwards instead of running across.
+  implicitWidth: root.vertical ? root.barSize : button.implicitWidth
+  implicitHeight: root.vertical ? button.implicitHeight : root.barSize
 
   BarIconButton {
     id: button

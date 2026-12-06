@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls
 import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Dropdown content for the Motion Wallpaper bar widget. Loaded (by string URL)
@@ -20,7 +21,7 @@ Item {
   // Tell the PanelKeyCatcher to release keys while the screen dropdown is open.
   readonly property bool keysBlocked: screenDropdown.popupOpen
 
-  readonly property color fg: bar ? bar.foreground : Color.foreground
+  readonly property color fg: bar ? bar.foreground : Commons.Color.foreground
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
   readonly property color dim: Qt.darker(fg, 1.5)
 
@@ -356,7 +357,7 @@ Item {
                && panel.service.enabled === true && panel.service.rendering === true
       width: parent.width
       text: "Software decode — high CPU" + (panel.service && panel.service.hwReason !== "" ? ": " + panel.service.hwReason : "")
-      color: Color.urgent
+      color: Commons.Color.urgent
       font.family: panel.fontFamily
       font.pixelSize: Style.font.bodySmall
       wrapMode: Text.WordWrap
@@ -600,8 +601,8 @@ Item {
           height: Style.spacing.controlHeight
           radius: Style.cornerRadius
           color: offRow.current
-            ? Style.selectedFillFor(panel.fg, Color.accent)
-            : (offMouse.containsMouse ? Style.hoverFillFor(panel.fg, Color.accent) : "transparent")
+            ? Style.selectedFillFor(panel.fg, Commons.Color.accent)
+            : (offMouse.containsMouse ? Style.hoverFillFor(panel.fg, Commons.Color.accent) : "transparent")
 
           Text {
             textFormat: Text.PlainText
@@ -611,7 +612,7 @@ Item {
             anchors.leftMargin: Style.spacing.controlPaddingX
             anchors.rightMargin: Style.spacing.controlPaddingX
             text: "Off — static wallpaper"
-            color: offRow.current ? Style.selectedStateColor(panel.fg, Color.accent) : panel.dim
+            color: offRow.current ? Style.selectedStateColor(panel.fg, Commons.Color.accent) : panel.dim
             font.family: panel.fontFamily
             font.pixelSize: Style.font.body
             font.bold: offRow.current
@@ -637,8 +638,8 @@ Item {
         height: Style.spacing.controlHeight
         radius: Style.cornerRadius
         color: current
-          ? Style.selectedFillFor(panel.fg, Color.accent)
-          : (rowMouse.containsMouse ? Style.hoverFillFor(panel.fg, Color.accent) : "transparent")
+          ? Style.selectedFillFor(panel.fg, Commons.Color.accent)
+          : (rowMouse.containsMouse ? Style.hoverFillFor(panel.fg, Commons.Color.accent) : "transparent")
 
         Text {
           textFormat: Text.PlainText
@@ -648,7 +649,7 @@ Item {
           anchors.leftMargin: Style.spacing.controlPaddingX
           anchors.rightMargin: Style.spacing.sm
           text: vrow.modelData.name
-          color: vrow.current ? Style.selectedStateColor(panel.fg, Color.accent) : panel.fg
+          color: vrow.current ? Style.selectedStateColor(panel.fg, Commons.Color.accent) : panel.fg
           font.family: panel.fontFamily
           font.pixelSize: Style.font.body
           font.bold: vrow.current
@@ -663,7 +664,7 @@ Item {
           anchors.rightMargin: Style.spacing.controlPaddingX
           visible: vrow.current
           text: panel.isPaused ? "󰏤" : "󰐊"
-          color: Style.selectedStateColor(panel.fg, Color.accent)
+          color: Style.selectedStateColor(panel.fg, Commons.Color.accent)
           font.family: panel.fontFamily
           font.pixelSize: Style.font.body
         }
